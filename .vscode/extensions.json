@@ -1,0 +1,13 @@
+{
+  "recommendations": [
+    "vscjava.extension-pack-for-java",
+    "vscjava.vscode-maven",
+    "vscjava.vscode-spring-boot-dashboard",
+    "redhat.java",
+    "ecmel.vscode-html-css",
+    "dsznajder.es7-react-js-snippets",
+    "dbaeumer.vscode-eslint",
+    "esbenp.prettier-vscode",
+    "chrisdias.vscode-opennewwindow"
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Run Backend",
+      "type": "shell",
+      "request": "launch",
+      "command": "cmd.exe",
+      "args": ["/c", "cd backend && mvnw spring-boot:run"],
+      "cwd": "${workspaceFolder}",
+      "isBackground": true,
+      "problemMatcher": {
+        "pattern": {
+          "regexp": "^.*Tomcat started on port.*$",
+          "file": 1,
+          "location": 2,
+          "message": 3
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "^.*Starting.*",
+          "endsPattern": "^.*Tomcat started on port.*$"
+        }
+      }
+    },
+    {
+      "name": "Run Frontend",
+      "type": "shell",
+      "request": "launch",
+      "command": "cmd.exe",
+      "args": ["/c", "cd frontend && npm install && npm run dev"],
+      "cwd": "${workspaceFolder}",
+      "isBackground": true,
+      "problemMatcher": {
+        "pattern": {
+          "regexp": "^.*VITE.*ready in.*ms.*$",
+          "file": 1,
+          "location": 2,
+          "message": 3
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "^.*VITE.*Local:.*",
+          "endsPattern": "^.*VITE.*ready in.*$"
+        }
+      }
+    },
+    {
+      "name": "Run Backend and Frontend",
+      "type": "shell",
+      "request": "launch",
+      "command": "echo",
+      "args": ["Backend and Frontend starting. See other tasks."],
+      "dependsOn": ["Run Backend", "Run Frontend"],
+      "isBackground": true,
+      "problemMatcher": []
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Full Stack",
+      "configurations": ["Run Backend", "Run Frontend"]
+    }
+  ]
+}
